@@ -17,13 +17,13 @@ function Choice<T extends string>({
   onChange: (value: T) => void;
 }) {
   return (
-    <fieldset className="flex flex-wrap items-center gap-x-3 gap-y-2">
-      <legend className="float-left mr-3 py-2 text-base text-soft">{legend}</legend>
-      <div className="flex rounded-md border-2 border-ink bg-sheet">
+    <fieldset className="min-w-0">
+      <legend className="label mb-3">{legend}</legend>
+      <div className="flex w-fit rounded-full bg-page p-1">
         {options.map((option) => (
           <label
             key={option.value}
-            className="cursor-pointer px-4 py-2 font-semibold has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-4 has-focus-visible:outline-[#2f5fd0]"
+            className="cursor-pointer rounded-full px-5 py-2 font-medium text-body hover:text-accent has-checked:bg-main has-checked:text-card has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-accent"
           >
             <input
               type="radio"
@@ -47,7 +47,7 @@ function keyLine(output: string): string {
 }
 
 function lineStyle(line: string, key: string): string {
-  if (line === key) return "bg-flag text-ink";
+  if (line === key) return "bg-on-dark text-[#111827]";
   if (/^[-+]decide_loan/.test(line)) return line.includes('"approve"') ? "text-approve-lit" : "text-deny-lit";
   return "";
 }
@@ -66,61 +66,68 @@ export function Comparison({ outputs }: { outputs: Outputs }) {
 
   return (
     <div>
-      <div className="flex flex-wrap gap-x-10 gap-y-4">
-        <Choice
-          legend="The change"
-          name="version"
-          value={version}
-          onChange={setVersion}
-          options={[
-            { value: "before", label: "Before" },
-            { value: "after", label: "After" },
-          ]}
-        />
-        <Choice
-          legend="Reply text"
-          name="content"
-          value={content}
-          onChange={setContent}
-          options={[
-            { value: "empty", label: "Empty" },
-            { value: "null", label: "Null" },
-          ]}
-        />
-      </div>
+      <div className="card">
+        <div className="flex flex-wrap gap-x-10 gap-y-6">
+          <Choice
+            legend="The change"
+            name="version"
+            value={version}
+            onChange={setVersion}
+            options={[
+              { value: "before", label: "Before" },
+              { value: "after", label: "After" },
+            ]}
+          />
+          <Choice
+            legend="Reply text"
+            name="content"
+            value={content}
+            onChange={setContent}
+            options={[
+              { value: "empty", label: "Empty" },
+              { value: "null", label: "Null" },
+            ]}
+          />
+        </div>
 
-      <div aria-live="polite" className="mt-6 min-h-52 sm:min-h-44">
-        <p className="font-display text-4xl font-bold tracking-tight sm:text-5xl">{VERDICT[version][content]}</p>
-        <p className="mt-3 max-w-3xl font-mono text-sm break-words sm:text-base">{key.replace(/^- /, "")}</p>
-        {diff.length > 0 && (
-          <div className="mt-3 font-mono text-sm font-semibold break-words sm:text-base">
-            {diff.map((line) => (
-              <p key={line} className={line.includes('"approve"') ? "text-approve" : "text-deny"}>
-                {line}
-              </p>
-            ))}
-          </div>
-        )}
+        <div aria-live="polite" className="mt-12 min-h-52 sm:min-h-40">
+          <p className="font-display text-[clamp(36px,4.5vw,56px)] leading-none font-bold tracking-[-0.03em] text-main">
+            {VERDICT[version][content]}
+          </p>
+          <p className="mt-4 max-w-3xl font-mono text-sm break-words text-main">{key.replace(/^- /, "")}</p>
+          {diff.length > 0 && (
+            <div className="mt-3 font-mono text-sm font-semibold break-words">
+              {diff.map((line) => (
+                <p key={line} className={line.includes('"approve"') ? "text-approve" : "text-deny"}>
+                  {/* On narrow screens, break only after the opening bracket. */}
+                  <span className="whitespace-nowrap">{line.slice(0, line.indexOf("(") + 1)}</span>
+                  <wbr />
+                  <span className="whitespace-nowrap">{line.slice(line.indexOf("(") + 1)}</span>
+                </p>
+              ))}
+            </div>
+          )}
+        </div>
       </div>
 
       <div
         role="region"
         aria-label="Full saved output"
         tabIndex={0}
-        className="mt-4 h-96 overflow-auto rounded-lg bg-ink py-4 text-[#dfe5ef]"
+        className="mt-4 h-96 overflow-auto rounded-3xl bg-dark py-6 text-on-dark"
       >
         <pre className="w-max min-w-full font-mono text-[0.8125rem] leading-6">
           {output
             .replace(/\n$/, "")
             .split("\n")
             .map((line, index) => (
-              <span key={index} className={`block px-5 ${lineStyle(line, key)}`}>
+              <span key={index} className={`block px-6 sm:px-8 ${lineStyle(line, key)}`}>
                 {line || " "}
               </span>
             ))}
         </pre>
       </div>
-      <p className="mt-3 text-base text-soft">
+      <p className="mt-4 px-6 sm:px-8">
         The full output, exactly as compare_runs.py printed it. The highlighted line is the one quoted above.
       </p>
     </div>

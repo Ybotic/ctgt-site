@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
-const display = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin"] });
-const sans = IBM_Plex_Sans({ variable: "--font-plex-sans", subsets: ["latin"], weight: ["400", "600"] });
+const display = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], weight: "700" });
+const sans = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500", "600"] });
 const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "600"] });
 
 export const metadata: Metadata = {
@@ -12,10 +12,20 @@ export const metadata: Metadata = {
     "Adding tool call support to Concordance, an open-source tool that compares runs of an AI pipeline. By Yuvraj Mehta.",
 };
 
+// Runs before the first paint, so a saved theme doesn't flash.
+const SAVED_THEME = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}>
-      <body className="font-sans text-[1.0625rem] leading-relaxed">{children}</body>
+    <html
+      lang="en"
+      className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: SAVED_THEME }} />
+      </head>
+      <body className="font-sans text-base leading-normal">{children}</body>
     </html>
   );
 }
