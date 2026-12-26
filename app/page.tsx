@@ -1,6 +1,6 @@
 import { Comparison } from "@/components/comparison";
 import { loadOutputs, loadRun } from "@/lib/captures";
-import { CONCORDANCE_URL, GITHUB_URL, PULL_REQUEST_URL, RESUME_URL } from "@/lib/links";
+import { CODE_URL, CONCORDANCE_URL, GITHUB_URL, RESUME_URL } from "@/lib/links";
 
 const link = "underline decoration-2 underline-offset-4 hover:decoration-4";
 const heading = "font-display text-3xl font-bold tracking-tight sm:text-4xl";
@@ -18,16 +18,6 @@ function Run({ number, tone }: { number: 1 | 2; tone: string }) {
         {JSON.stringify({ decision: run.decision })})
       </p>
     </div>
-  );
-}
-
-function PendingLink({ href, label }: { href: string | null; label: string }) {
-  return href ? (
-    <a className={link} href={href}>
-      {label}
-    </a>
-  ) : (
-    <span className="text-soft">{label} (coming soon)</span>
   );
 }
 
@@ -179,16 +169,22 @@ export default function Home() {
       <footer className="mt-20 border-t-2 border-ink py-8 sm:mt-28">
         <ul className="flex flex-wrap gap-x-8 gap-y-3 font-semibold">
           <li>
-            <PendingLink href={PULL_REQUEST_URL} label="Pull request" />
+            <a className={link} href={CODE_URL}>
+              View the code
+            </a>
           </li>
           <li>
             <a className={link} href={GITHUB_URL}>
               github.com/Ybotic
             </a>
           </li>
-          <li>
-            <PendingLink href={RESUME_URL} label="Resume" />
-          </li>
+          {RESUME_URL && (
+            <li>
+              <a className={link} href={RESUME_URL}>
+                Resume
+              </a>
+            </li>
+          )}
         </ul>
         <p className="mt-6 text-base text-soft">Independent project by Yuvraj Mehta, not affiliated with CTGT.</p>
       </footer>

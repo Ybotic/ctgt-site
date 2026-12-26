@@ -5,7 +5,7 @@ Independent project by Yuvraj Mehta, not affiliated with CTGT.
 
 - `content/before`, `content/after`: `compare_runs.py` outputs, exactly as printed.
 - `content/runs`: the fake loan runs they came from.
-- `lib/links.ts`: set the pull request and resume URLs here.
+- `lib/links.ts`: the code and resume URLs. The resume link is hidden until its URL is set.
 
 ```bash
 npm install
