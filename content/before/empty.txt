@@ -1,0 +1,43 @@
+# Run comparison
+
+Runs: run_1, run_2. Baseline for pairwise comparisons: run_1.
+Normalisation: none. Hashes are over the captured bytes.
+
+## Summary
+
+- Identical requests repeated across runs: 1; with more than one distinct response: 0.
+- Near-identical request pairs (same stage, request text differs): 0.
+- Stage artifacts: none found.
+
+## 1. Calls per run
+
+| run | calls | decide |
+|---|---|---|
+| run_1 | 1 | 1 |
+| run_2 | 1 | 1 |
+
+Stage columns are in pipeline order, taken from the first call sequence of each stage.
+
+## 2. Identical requests repeated across runs
+
+| measure | count |
+|---|---|
+| distinct request hashes | 1 |
+| seen in more than one run | 1 |
+| seen in every run | 1 |
+| seen in more than one run, more than one distinct response | 0 |
+| seen in one run only | 0 |
+
+## 3. Near-identical requests
+
+Each run is compared with run_1. Within a stage, requests with equal hashes are matched first; remaining requests are paired by position within the stage, then by line similarity (minimum ratio 0.5). Differing lines count changed, removed and inserted lines of the rendered request text.
+
+No near-identical pairs.
+
+## 4. Stage artifacts
+
+No `stages/*.json` files found.
+
+## 5. Committed result
+
+Not requested. Pass `--final STAGE` to compare one stage artifact as the committed result.

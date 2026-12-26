@@ -1,0 +1,1 @@
+{"run_id": "run_2", "sequence": 1, "stage": "decide", "request": {"model": "example-model", "messages": [{"role": "user", "content": "Decide loan application 1."}], "temperature": 0}, "response": {"content": "", "finish_reason": "tool_calls", "tool_calls": [{"id": "call_2", "type": "function", "function": {"name": "decide_loan", "arguments": "{\"decision\": \"deny\"}"}}]}}

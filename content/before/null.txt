@@ -1,0 +1,1 @@
+error: fake_runs/null/run_1/calls.jsonl:1: key 'response.content' must be a string, got null
