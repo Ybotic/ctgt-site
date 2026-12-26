@@ -8,16 +8,36 @@ function Arrow() {
   return <span aria-hidden="true">{"\u2197\uFE0E"}</span>;
 }
 
-function Run({ number, tone }: { number: 1 | 2; tone: string }) {
+const DECISION = {
+  approve: { badge: "bg-approve", mark: "M7 12.5l3.5 3.5L17 9" },
+  deny: { badge: "bg-deny", mark: "M8 8l8 8M16 8l-8 8" },
+};
+
+function Run({ number, kind }: { number: 1 | 2; kind: keyof typeof DECISION }) {
   const run = loadRun(number);
+  const { badge, mark } = DECISION[kind];
   return (
-    <div className="card flex min-h-56 min-w-0 flex-col justify-between gap-10 sm:min-h-72">
-      <h3 className="label">Run {number}</h3>
+    <div className="card flex min-h-60 min-w-0 flex-col justify-between gap-10 sm:min-h-80">
+      <div className="flex items-start justify-between gap-4">
+        <h3 className="label">Run {number}</h3>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 24 24"
+          className={`size-14 shrink-0 rounded-full text-card sm:size-16 ${badge}`}
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d={mark} />
+        </svg>
+      </div>
       <div>
-        <p className={`font-display text-[clamp(3rem,8vw,6rem)] leading-none font-bold tracking-[-0.03em] ${tone}`}>
+        <p className="font-display text-[clamp(3rem,7vw,5.5rem)] leading-none font-bold tracking-[-0.03em] text-main capitalize">
           {run.decision}
         </p>
-        <p className="mt-4 font-mono text-sm break-words text-main">
+        <p className="mt-5 font-mono text-sm break-words">
           {run.tool}(<wbr />
           {JSON.stringify({ decision: run.decision })})
         </p>
@@ -92,7 +112,7 @@ export default function Home() {
   return (
     <div className="mx-auto max-w-[1200px] p-3 sm:p-6">
       <main>
-        <section className="card flex min-h-[28rem] flex-col justify-between gap-16 sm:min-h-[34rem] lg:p-12">
+        <section className="card flex min-h-[28rem] flex-col justify-between gap-16 sm:min-h-[34rem]">
           <div className="flex items-center justify-between gap-4">
             <p className="label">Tool call support for Concordance</p>
             <ThemeToggle />
@@ -125,20 +145,20 @@ export default function Home() {
             preserveAspectRatio="none"
             className="hidden h-14 w-full sm:block"
             fill="none"
-            strokeWidth="3"
+            strokeWidth="2"
           >
             <path d="M50 0C50 14 25 6 25 20" className="stroke-approve" vectorEffect="non-scaling-stroke" />
             <path d="M50 0C50 14 75 6 75 20" className="stroke-deny" vectorEffect="non-scaling-stroke" />
           </svg>
           <div className="mt-4 grid gap-4 sm:mt-0 sm:grid-cols-2">
-            <Run number={1} tone="text-approve" />
-            <Run number={2} tone="text-deny" />
+            <Run number={1} kind="approve" />
+            <Run number={2} kind="deny" />
           </div>
-          <p className="mt-4 px-6 sm:px-8">These loan runs are fake data, written by a script. No model was called.</p>
+          <p className="mt-4">These loan runs are fake data, written by a script. No model was called.</p>
         </section>
 
         <section aria-labelledby="result" className="mt-20 sm:mt-28">
-          <h2 id="result" className="section-title px-6 sm:px-8">
+          <h2 id="result" className="section-title">
             What the tool reported
           </h2>
           <div className="mt-8">
@@ -147,7 +167,7 @@ export default function Home() {
         </section>
 
         <section aria-labelledby="how" className="mt-20 sm:mt-28">
-          <div className="px-6 sm:px-8">
+          <div>
             <h2 id="how" className="section-title">
               How the fix works
             </h2>
@@ -171,7 +191,7 @@ export default function Home() {
         </section>
 
         <section aria-labelledby="limits" className="mt-20 sm:mt-28">
-          <h2 id="limits" className="section-title px-6 sm:px-8">
+          <h2 id="limits" className="section-title">
             What it doesn&rsquo;t do
           </h2>
           <ul className="card mt-8 space-y-6 text-[17px] *:max-w-3xl">

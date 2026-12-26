@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Inter, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 
-const display = Space_Grotesk({ variable: "--font-space-grotesk", subsets: ["latin"], weight: "700" });
-const sans = Inter({ variable: "--font-inter", subsets: ["latin"], weight: ["400", "500", "600"] });
+const sans = Outfit({ variable: "--font-outfit", subsets: ["latin"] });
 const mono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["400", "600"] });
 
 export const metadata: Metadata = {
@@ -19,7 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${display.variable} ${sans.variable} ${mono.variable} antialiased`}
+      className={`${sans.variable} ${mono.variable} antialiased`}
       suppressHydrationWarning
     >
       <head>

@@ -90,15 +90,15 @@ export function Comparison({ outputs }: { outputs: Outputs }) {
           />
         </div>
 
-        <div aria-live="polite" className="mt-12 min-h-52 sm:min-h-40">
+        <div aria-live="polite" className="mt-12 min-h-64 sm:min-h-52">
           <p className="font-display text-[clamp(36px,4.5vw,56px)] leading-none font-bold tracking-[-0.03em] text-main">
             {VERDICT[version][content]}
           </p>
           <p className="mt-4 max-w-3xl font-mono text-sm break-words text-main">{key.replace(/^- /, "")}</p>
           {diff.length > 0 && (
-            <div className="mt-3 font-mono text-sm font-semibold break-words">
+            <div className="mt-5 grid w-fit max-w-full gap-2 font-mono text-sm font-semibold">
               {diff.map((line) => (
-                <p key={line} className={line.includes('"approve"') ? "text-approve" : "text-deny"}>
+                <p key={line} className={`rounded-xl px-4 py-2 ${line.includes('"approve"') ? "bg-approve-soft text-approve" : "bg-deny-soft text-deny"}`}>
                   {/* On narrow screens, break only after the opening bracket. */}
                   <span className="whitespace-nowrap">{line.slice(0, line.indexOf("(") + 1)}</span>
                   <wbr />
@@ -127,7 +127,7 @@ export function Comparison({ outputs }: { outputs: Outputs }) {
             ))}
         </pre>
       </div>
-      <p className="mt-4 px-6 sm:px-8">
+      <p className="mt-4">
         The full output, exactly as compare_runs.py printed it. The highlighted line is the one quoted above.
       </p>
     </div>
